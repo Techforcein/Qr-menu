@@ -4,20 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Build websites and restaurant QR menus with PageForge.">
+<meta name="description" content="Build websites, contact forms and restaurant QR menus with PageForge.">
 <title>PageForge | Your Workspace</title>
 <link rel="stylesheet" href="./style.css?v=10">
+<link rel="stylesheet" href="./home.css?v=1">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
 <script defer src="./script.js?v=7"></script>
+<script defer src="./home.js?v=1"></script>
 </head>
 <body>
 
 <div id="libraryError" role="alert" hidden></div>
 
+<!-- Shared illustration library (lightweight inline SVG, reused across the homepage) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="art-dash" viewBox="0 0 320 200"><rect x="4" y="4" width="312" height="192" rx="14" fill="#fff" stroke="#d6dcf0"/><rect x="4" y="4" width="64" height="192" rx="14" fill="#eef2ff"/><circle cx="24" cy="26" r="8" fill="#0b62d6"/><rect x="16" y="50" width="40" height="6" rx="3" fill="#c3ccf3"/><rect x="16" y="66" width="40" height="6" rx="3" fill="#c3ccf3"/><rect x="16" y="82" width="40" height="6" rx="3" fill="#c3ccf3"/><rect x="82" y="18" width="70" height="46" rx="9" fill="#eaf3ff"/><rect x="162" y="18" width="70" height="46" rx="9" fill="#f0ecfd"/><rect x="242" y="18" width="60" height="46" rx="9" fill="#e3f6ee"/><rect x="82" y="76" width="220" height="108" rx="9" fill="#f8f8fc"/><rect x="98" y="138" width="22" height="34" rx="4" fill="#0b62d6"/><rect x="132" y="116" width="22" height="56" rx="4" fill="#8b5cf6"/><rect x="166" y="104" width="22" height="68" rx="4" fill="#0b62d6"/><rect x="200" y="124" width="22" height="48" rx="4" fill="#8b5cf6"/><rect x="234" y="92" width="22" height="80" rx="4" fill="#0b62d6"/></symbol>
+<symbol id="art-editor" viewBox="0 0 320 200"><rect x="4" y="4" width="312" height="192" rx="14" fill="#fff" stroke="#d6dcf0"/><rect x="4" y="4" width="312" height="26" rx="14" fill="#f3f5fb"/><circle cx="20" cy="17" r="4" fill="#ff6b63"/><circle cx="33" cy="17" r="4" fill="#ffc23d"/><circle cx="46" cy="17" r="4" fill="#35c759"/><rect x="16" y="44" width="96" height="8" rx="4" fill="#c3ccf3"/><rect x="16" y="60" width="96" height="18" rx="5" fill="#f3f5fb" stroke="#dde1f0"/><rect x="16" y="86" width="96" height="18" rx="5" fill="#f3f5fb" stroke="#dde1f0"/><rect x="16" y="112" width="96" height="40" rx="5" fill="#f3f5fb" stroke="#dde1f0"/><rect x="16" y="162" width="60" height="22" rx="6" fill="#0b62d6"/><rect x="126" y="44" width="178" height="140" rx="10" fill="#0f1a3d"/><rect x="146" y="64" width="90" height="12" rx="6" fill="#fff"/><rect x="146" y="86" width="130" height="6" rx="3" fill="#8f9bd0"/><rect x="146" y="98" width="110" height="6" rx="3" fill="#8f9bd0"/><rect x="146" y="124" width="60" height="22" rx="6" fill="#8b5cf6"/></symbol>
+<symbol id="art-form" viewBox="0 0 320 200"><rect x="4" y="4" width="312" height="192" rx="14" fill="#fff" stroke="#d6dcf0"/><rect x="24" y="20" width="120" height="12" rx="6" fill="#16162a"/><rect x="24" y="44" width="130" height="8" rx="4" fill="#c3ccf3"/><rect x="24" y="64" width="130" height="22" rx="6" fill="#f3f5fb" stroke="#dde1f0"/><rect x="24" y="94" width="130" height="22" rx="6" fill="#f3f5fb" stroke="#dde1f0"/><rect x="24" y="124" width="130" height="38" rx="6" fill="#f3f5fb" stroke="#dde1f0"/><rect x="24" y="168" width="70" height="20" rx="6" fill="#0b62d6"/><rect x="176" y="20" width="128" height="164" rx="10" fill="#f0ecfd"/><rect x="190" y="36" width="100" height="26" rx="6" fill="#fff"/><rect x="190" y="70" width="100" height="26" rx="6" fill="#fff"/><rect x="190" y="104" width="100" height="26" rx="6" fill="#fff"/><circle cx="200" cy="49" r="6" fill="#35c759"/><circle cx="200" cy="83" r="6" fill="#0b62d6"/><circle cx="200" cy="117" r="6" fill="#8b5cf6"/></symbol>
+<symbol id="art-menu" viewBox="0 0 320 200"><rect x="4" y="4" width="312" height="192" rx="14" fill="#fff7ec" stroke="#f0dcc0"/><rect x="92" y="14" width="136" height="176" rx="18" fill="#fff" stroke="#e3d3bb" stroke-width="2"/><rect x="106" y="30" width="70" height="10" rx="5" fill="#16162a"/><rect x="106" y="50" width="108" height="26" rx="6" fill="#fff0db"/><rect x="106" y="82" width="108" height="26" rx="6" fill="#fff0db"/><rect x="106" y="114" width="46" height="46" rx="6" fill="#16162a"/><rect x="112" y="120" width="12" height="12" fill="#fff"/><rect x="132" y="120" width="12" height="12" fill="#fff"/><rect x="112" y="140" width="12" height="12" fill="#fff"/><rect x="132" y="142" width="8" height="8" fill="#fff"/><rect x="162" y="124" width="52" height="8" rx="4" fill="#e3d3bb"/><rect x="162" y="140" width="40" height="8" rx="4" fill="#e3d3bb"/><rect x="106" y="168" width="108" height="14" rx="7" fill="#e8590c"/><circle cx="46" cy="60" r="22" fill="#ffe1b8"/><circle cx="274" cy="140" r="26" fill="#ffd6a5"/></symbol>
+</defs></svg>
+
 <!-- HEADER -->
-<header class="site-header">
+<header class="site-header pf-header">
+  <button id="navToggle" class="pf-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
+
   <a class="brand" href="./"><span class="brand-mark">◆</span>PageForge</a>
+
+  <nav id="primaryNav" class="pf-nav" aria-label="Primary">
+    <a href="#top">Home</a>
+    <a href="#products">Products</a>
+    <a href="#features">Features</a>
+    <a href="./discover.html">Templates</a>
+    <a href="#business">Pricing</a>
+  </nav>
 
   <div class="header-actions" id="account">
     <div class="add-menu-wrap" id="addMenuWrap" hidden>
@@ -48,120 +68,182 @@
     </div>
 
     <button id="logout" class="button button-light button-small" type="button" hidden>Log out</button>
+
+    <div class="pf-profile-wrap">
+      <button id="profileButton" class="pf-profile" type="button" aria-label="Sign in" aria-haspopup="true" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </button>
+      <div id="profileMenu" class="pf-profile-menu" hidden>
+        <p class="pf-pm-label">Signed in as</p>
+        <p id="profileEmail" class="pf-pm-email"></p>
+        <button id="pmWorkspace" type="button">My Workspace</button>
+        <button id="pmProjects" type="button">My Projects</button>
+        <button id="pmLogout" type="button">Logout</button>
+      </div>
+    </div>
   </div>
 </header>
 
+<!-- MARKETING HOMEPAGE (visible to logged-out visitors) -->
+<div id="marketingHome">
+  <span id="top"></span>
+
+  <!-- HERO SLIDER -->
+  <section class="hs" aria-roledescription="carousel" aria-label="PageForge highlights">
+    <div class="hs-track">
+      <article class="hs-slide s1" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="hs-copy">
+          <p class="eyebrow">PageForge Studio</p>
+          <h2>Everything You Need to Build and Grow.</h2>
+          <p>One powerful workspace for your websites, digital menus and business tools.</p>
+          <a class="button button-blue" href="#products">Explore PageForge</a>
+        </div>
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="PageForge workspace dashboard"><use href="#art-dash"/></svg>
+      </article>
+      <article class="hs-slide s2" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="hs-copy">
+          <p class="eyebrow">Website Builder</p>
+          <h2>Turn Your Ideas Into Websites.</h2>
+          <p>Design, customize and publish beautiful websites without complicated setup.</p>
+          <a class="button button-blue" href="#" data-action="builder">Create Website</a>
+        </div>
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Website editor with live preview"><use href="#art-editor"/></svg>
+      </article>
+      <article class="hs-slide s3" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="hs-copy">
+          <p class="eyebrow">Contact Forms</p>
+          <h2>Create Forms. Collect Responses. Grow Faster.</h2>
+          <p>Build professional contact forms and manage all your submissions in one place.</p>
+          <a class="button button-blue" href="./contact-studio.html">Explore Contact Forms</a>
+        </div>
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Form builder interface"><use href="#art-form"/></svg>
+      </article>
+      <article class="hs-slide s4" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="hs-copy">
+          <p class="eyebrow">Restaurant Studio</p>
+          <h2>Your Restaurant, Digitally Connected.</h2>
+          <p>Create digital menus and QR-based ordering experiences for your restaurant.</p>
+          <a class="button button-blue" href="./restaurant-builder.html">Explore Restaurant Studio</a>
+        </div>
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Restaurant QR menu on a phone"><use href="#art-menu"/></svg>
+      </article>
+    </div>
+    <div class="hs-ctrl">
+      <button id="hsPrev" type="button" aria-label="Previous slide">‹</button>
+      <button id="hsNext" type="button" aria-label="Next slide">›</button>
+      <button id="hsToggle" type="button" aria-label="Pause slideshow">❚❚</button>
+      <div class="hs-dots">
+        <button type="button" aria-label="Go to slide 1"></button>
+        <button type="button" aria-label="Go to slide 2"></button>
+        <button type="button" aria-label="Go to slide 3"></button>
+        <button type="button" aria-label="Go to slide 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <nav class="pf-wrap qa" aria-label="Quick access">
+    <a href="#" data-action="builder"><span class="menu-icon website-menu-icon">⌘</span>Website Builder</a>
+    <a href="./contact-studio.html"><span class="menu-icon">✉</span>Contact Forms</a>
+    <a href="./restaurant-builder.html"><span class="menu-icon restaurant-menu-icon">♨</span>Restaurant Studio</a>
+    <a href="./discover.html"><span class="menu-icon opensrc-icon">✦</span>Discover</a>
+  </nav>
+
+  <!-- PRODUCT CARDS -->
+  <section id="products" class="pf-sec pf-wrap">
+    <h2 class="pf-h2">Explore PageForge products</h2>
+    <div class="pc-grid">
+      <article class="pc">
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Website preview"><use href="#art-editor"/></svg>
+        <h3>Website Builder</h3><p>Create and publish websites.</p>
+        <a class="button button-blue" href="#" data-action="builder">Get Started</a>
+      </article>
+      <article class="pc">
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Contact form interface"><use href="#art-form"/></svg>
+        <h3>Contact Forms</h3><p>Build forms and collect responses.</p>
+        <a class="button button-blue" href="./contact-studio.html">Explore Forms</a>
+      </article>
+      <article class="pc">
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Digital restaurant menu"><use href="#art-menu"/></svg>
+        <h3>Restaurant Studio</h3><p>Build QR menus for businesses.</p>
+        <a class="button button-blue" href="./restaurant-builder.html">Explore Studio</a>
+      </article>
+      <article class="pc">
+        <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Creative technology dashboard"><use href="#art-dash"/></svg>
+        <h3>Discover</h3><p>Explore ideas, updates and resources.</p>
+        <a class="button button-blue" href="./discover.html">Explore Discover</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROMOTIONAL BANNERS -->
+  <section id="features" class="pf-wrap pf-promos">
+    <div class="promo p-sky">
+      <div class="promo-copy">
+        <h2>Create Without Limits.</h2>
+        <p>Everything you need to design, build and publish your next project.</p>
+        <a class="button button-blue" href="#" data-action="builder">Start Creating</a>
+      </div>
+      <svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="PageForge website editor dashboard"><use href="#art-editor"/></svg>
+    </div>
+    <div class="promo p-lav rev">
+      <div class="promo-copy">
+        <h2>Powerful Tools. One Workspace.</h2>
+        <p>Manage websites, contact forms and restaurant menus from one account.</p>
+        <a class="button button-blue" href="#" data-action="signup">Explore Features</a>
+      </div>
+      <div class="promo-tiles" role="img" aria-label="PageForge products together">
+        <svg viewBox="0 0 320 200"><use href="#art-editor"/></svg>
+        <svg viewBox="0 0 320 200"><use href="#art-form"/></svg>
+        <svg viewBox="0 0 320 200"><use href="#art-menu"/></svg>
+        <svg viewBox="0 0 320 200"><use href="#art-dash"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section id="business" class="pf-biz">
+    <div class="pf-wrap">
+      <h2 class="pf-h2">Built for Businesses and Creators</h2>
+      <div class="pc-grid">
+        <article class="pc"><svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Enquiry form"><use href="#art-form"/></svg><h3>Customer Enquiries</h3><p>Receive every message in one organised inbox.</p><a class="button button-blue" href="./contact-studio.html">Learn more</a></article>
+        <article class="pc"><svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Lead dashboard"><use href="#art-dash"/></svg><h3>Lead Generation</h3><p>Turn visitors into customers with a polished site.</p><a class="button button-blue" href="#" data-action="builder">Learn more</a></article>
+        <article class="pc"><svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="QR menu"><use href="#art-menu"/></svg><h3>Restaurant Ordering</h3><p>Share a QR menu guests can open instantly.</p><a class="button button-blue" href="./restaurant-builder.html">Learn more</a></article>
+        <article class="pc"><svg class="pf-art" viewBox="0 0 320 200" role="img" aria-label="Feedback form"><use href="#art-form"/></svg><h3>Customer Feedback</h3><p>Collect ratings and comments to keep improving.</p><a class="button button-blue" href="./contact-studio.html">Learn more</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVER (the existing .discover-section is moved here by home.js while logged out) -->
+  <section class="pf-sec pf-wrap"><div id="homeDiscoverSlot"></div></section>
+
+  <!-- SOCIAL -->
+  <section class="pf-wrap pf-social" aria-label="Follow PageForge">
+    <h2>Follow PageForge</h2>
+    <div>
+      <a href="#" aria-label="X (Twitter)">𝕏</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">◎</a>
+      <a href="#" aria-label="YouTube">▶</a>
+      <a href="#" aria-label="GitHub">⌥</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="pf-footer">
+    <div class="pf-wrap pf-foot-grid">
+      <div><a class="brand" href="./"><span class="brand-mark">◆</span>PageForge</a><p>Build, launch and grow — all in one workspace.</p></div>
+      <div><h3>Products</h3><a href="#" data-action="builder">Website Builder</a><a href="./contact-studio.html">Contact Forms</a><a href="./restaurant-builder.html">Restaurant Studio</a></div>
+      <div><h3>Resources</h3><a href="./discover.html">Discover</a><a href="./discover.html">Templates</a><a href="#">Documentation</a></div>
+      <div><h3>Company</h3><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a></div>
+    </div>
+    <p class="pf-copy">© 2026 PageForge. All rights reserved.</p>
+  </footer>
+</div>
+
 <!-- MAIN BUILDER -->
 <main id="builder">
-
-  <section class="intro">
-    <div>
-      <p class="eyebrow">PageForge Studio</p>
-      <h1>Everything you need to build, launch and grow.</h1>
-      <p class="intro-copy">One simple workspace for your websites, digital menus and business ideas.</p>
-      <div class="intro-cta">
-        <a class="button button-primary" href="#auth">Get started free</a>
-        <a class="button button-light" href="./discover.html">Explore Discover</a>
-      </div>
-    </div>
-    <div class="intro-art" aria-hidden="true">
-      <div class="art-card one">
-        <div class="art-line dark"></div>
-        <div class="art-line w2"></div>
-        <div class="art-line w3"></div>
-        <div class="art-line w2"></div>
-        <span class="art-pill"></span>
-      </div>
-      <div class="art-card two">↗ Published</div>
-      <div class="art-card three">✦ Designed in minutes</div>
-    </div>
-  </section>
-
-  <!-- AUTHENTICATION -->
-  <section id="auth" class="auth-shell">
-
-    <div class="auth-aside">
-      <span class="aside-chip">Your creative workspace</span>
-
-      <div class="aside-art">
-        <div class="art-window">
-          <div class="art-bar">●　●　●　 your-next-project.site</div>
-          <div class="art-content"><i></i><b></b><b></b><small></small><small></small><em></em></div>
-        </div>
-        <span class="float-one">✦ Design</span>
-        <span class="float-two">↗ Publish</span>
-      </div>
-
-      <div class="aside-bottom">
-        <h2>Your ideas deserve<br>to go live.</h2>
-        <p>Design, build and publish without the complicated setup.</p>
-        <ul>
-          <li>Website builder</li>
-          <li>Restaurant QR menus</li>
-          <li>One account, all projects</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="auth-main">
-
-      <div class="auth-heading">
-        <p class="mini-kicker">Welcome to PageForge</p>
-        <h2 id="authTitle">Welcome back.</h2>
-        <p id="authSubtitle">Sign in to continue to your workspace.</p>
-      </div>
-
-      <div class="auth-switch" role="tablist">
-        <button type="button" id="showSignin" class="auth-tab active" role="tab" aria-selected="true">Sign in</button>
-        <button type="button" id="showSignup" class="auth-tab" role="tab" aria-selected="false">Create account</button>
-      </div>
-
-      <div class="fields auth-fields">
-        <label for="email">
-          Email address
-          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-        </label>
-
-        <label for="password">
-          Password
-          <span class="password-wrap">
-            <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
-            <button type="button" id="togglePassword" class="password-toggle">Show</button>
-          </span>
-        </label>
-      </div>
-
-      <div class="auth-actions">
-        <button id="signin" class="button button-primary auth-submit" type="button">Sign in <span>→</span></button>
-        <button id="signup" class="button button-primary auth-submit" type="button" hidden>Create account <span>→</span></button>
-      </div>
-
-      <div class="social-login">
-        <div class="social-divider"><span>Or continue with</span></div>
-
-        <button id="googleLogin" class="social-btn" type="button">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
-          <span>Continue with Google</span>
-        </button>
-
-        <button id="githubLogin" class="social-btn" type="button">
-          <img src="https://github.githubassets.com/favicons/favicon.svg" alt="">
-          <span>Continue with GitHub</span>
-        </button>
-      </div>
-
-      <p id="authStatus" class="auth-status" role="status" aria-live="polite"></p>
-
-      <button id="resendConfirmation" type="button" class="resend-button" hidden>↻ Resend confirmation email</button>
-
-      <p class="auth-footnote">
-        If email confirmation is enabled, check your inbox after creating an account.
-        Open the newest confirmation link to activate your account.
-      </p>
-
-      <div class="auth-trust">⌁ Secure account access <span>·</span> Made for creators</div>
-    </div>
-  </section>
 
   <!-- WORKSPACE DASHBOARD -->
   <section id="studioDashboard" class="pf-dashboard" hidden>
@@ -208,19 +290,6 @@
       </div>
     </section>
 
-  </section>
-
-  <!-- DISCOVER MINI CARD -->
-  <section class="discover-mini">
-    <div class="discover-mini-image">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqiMddMZ0g7ch9Ct_QDxZMxhkfnveIw7fPdD264gxa3Q&s=10" alt="Discover" loading="lazy">
-    </div>
-    <div class="discover-mini-content">
-      <span class="discover-label">Explore &amp; learn</span>
-      <h3>Discover</h3>
-      <p>Explore creative ideas, useful resources and updates. Learn how to host websites and publish your web pages online.</p>
-      <a href="./discover.html" class="discover-mini-button">Explore Discover ↗</a>
-    </div>
   </section>
 
   <!-- WEBSITE EDITOR -->
@@ -328,6 +397,99 @@
   <div id="publishedContent">Loading webpage...</div>
   <p class="footer"><a href="./">Create your own page with PageForge</a></p>
 </main>
+
+<!-- LOGIN MODAL (wraps the existing authentication section; same IDs, no duplicates) -->
+<div id="authModal" class="pf-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="pf-modal-bg" data-close-auth></div>
+  <div class="pf-modal-box">
+    <button id="authClose" class="pf-modal-close" type="button" aria-label="Close">×</button>
+
+  <section id="auth" class="auth-shell">
+
+    <div class="auth-aside">
+      <span class="aside-chip">Your creative workspace</span>
+      <div class="aside-art">
+        <div class="art-window">
+          <div class="art-bar">●　●　● 　your-next-project.site</div>
+          <div class="art-content"><i></i><b></b><b></b><small></small><small></small><em></em></div>
+        </div>
+        <span class="float-one">✦ Design</span>
+        <span class="float-two">↗ Publish</span>
+      </div>
+      <div class="aside-bottom">
+        <h2>Your ideas deserve<br>to go live.</h2>
+        <p>Design, build and publish without the complicated setup.</p>
+        <ul>
+          <li>Website builder</li>
+          <li>Restaurant QR menus</li>
+          <li>One account, all projects</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-main">
+
+      <div class="pf-auth-brand"><span class="brand-mark">◆</span>PageForge</div>
+
+      <div class="auth-heading">
+        <p class="mini-kicker">Welcome to PageForge</p>
+        <h2 id="authTitle">Welcome back.</h2>
+        <p id="authSubtitle">Sign in to continue to your workspace.</p>
+      </div>
+
+      <div class="auth-switch" role="tablist">
+        <button type="button" id="showSignin" class="auth-tab active" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="showSignup" class="auth-tab" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <div class="fields auth-fields">
+        <label for="email">
+          Email address
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </label>
+
+        <label for="password">
+          Password
+          <span class="password-wrap">
+            <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+            <button type="button" id="togglePassword" class="password-toggle">Show</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="auth-actions">
+        <button id="signin" class="button button-primary auth-submit" type="button">Sign in <span>→</span></button>
+        <button id="signup" class="button button-primary auth-submit" type="button" hidden>Create account <span>→</span></button>
+      </div>
+
+      <div class="social-login">
+        <div class="social-divider"><span>Or continue with</span></div>
+
+        <button id="googleLogin" class="social-btn" type="button">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+          <span>Continue with Google</span>
+        </button>
+
+        <button id="githubLogin" class="social-btn" type="button">
+          <img src="https://github.githubassets.com/favicons/favicon.svg" alt="">
+          <span>Continue with GitHub</span>
+        </button>
+      </div>
+
+      <p id="authStatus" class="auth-status" role="status" aria-live="polite"></p>
+
+      <button id="resendConfirmation" type="button" class="resend-button" hidden>↻ Resend confirmation email</button>
+
+      <p class="auth-footnote">
+        If email confirmation is enabled, check your inbox after creating an account.
+        Open the newest confirmation link to activate your account.
+      </p>
+
+      <div class="auth-trust">⌁ Secure account access <span>·</span> Made for creators</div>
+    </div>
+  </section>
+  </div>
+</div>
 
 <!-- INLINE UI BEHAVIOUR (unchanged logic) -->
 <script>
